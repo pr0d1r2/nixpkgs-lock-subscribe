@@ -1,5 +1,7 @@
 # nixpkgs-lock-subscribe
 
+[![CI](https://github.com/pr0d1r2/nixpkgs-lock-subscribe/actions/workflows/ci.yml/badge.svg)](https://github.com/pr0d1r2/nixpkgs-lock-subscribe/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![NixOS 26.05](https://img.shields.io/badge/NixOS-26.05-blue.svg?logo=nixos)](https://nixos.org)
+
 <!-- hallucinogen:autonomy-disclaimer start -->
 > Read [LLM-DISCLAIMER](docs/LLM-DISCLAIMER.md) first — this repository is
 > tended by an autonomous loop, and that file says what the loop may do here,
@@ -45,6 +47,31 @@ Everything else (git, jq, gnused, gnugrep, coreutils) is provided by the nix fla
 
 - **`flake.nix` changes**: `nixpkgs-lock` input added, `nixpkgs` switched to `follows`
 - **`.github/workflows/update-pins.yml`**: daily cron (3:30 UTC) that runs `nix flake update nixpkgs-lock`, checks with `nix flake check --no-build`, and opens a PR via `peter-evans/create-pull-request`
+
+## Architecture
+
+```mermaid
+flowchart LR
+  CLI["nix run … [glob | URL]"] -- "glob or no arg" --> Scan["gh: list public repos"]
+  CLI -- "single URL" --> Direct["select repo directly"]
+  Scan --> Check{"nixpkgs pin?"}
+  Direct --> Check
+  Check -- "direct nixpkgs pin" --> Convert["rewrite flake.nix + add update-pins.yml"]
+  Check -- "nixpkgs-lock, cron drifted" --> CronFix["correct cron line"]
+  Check -- "already correct" --> Skip["left alone"]
+  Convert --> PR["PR on feat/nixpkgs-lock-follows"]
+  CronFix --> PR
+```
+
+## Development architecture
+
+```mermaid
+flowchart LR
+  Shell["nix develop"] --> Lefthook["lefthook pre-commit / pre-push"]
+  Shell --> Bats["bats tests/unit/"]
+  Bats --> Script["nixpkgs-lock-subscribe.sh"]
+  Lefthook --> Lint["lint hooks, gitleaks, markdownlint"]
+```
 
 ## Development
 
