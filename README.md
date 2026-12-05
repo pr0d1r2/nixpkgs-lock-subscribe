@@ -52,8 +52,10 @@ Everything else (git, jq, gnused, gnugrep, coreutils) is provided by the nix fla
 
 ```mermaid
 flowchart LR
-  CLI["nix run … [glob | URL]"] --> Scan["gh: list public repos"]
+  CLI["nix run … [glob | URL]"] -- "glob or no arg" --> Scan["gh: list public repos"]
+  CLI -- "single URL" --> Direct["select repo directly"]
   Scan --> Check{"nixpkgs pin?"}
+  Direct --> Check
   Check -- "direct nixpkgs pin" --> Convert["rewrite flake.nix + add update-pins.yml"]
   Check -- "nixpkgs-lock, cron drifted" --> CronFix["correct cron line"]
   Check -- "already correct" --> Skip["left alone"]
