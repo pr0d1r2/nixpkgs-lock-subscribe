@@ -34,8 +34,8 @@ STATUS_MODE=0
 POSITIONAL=()
 for arg in "$@"; do
   case "$arg" in
-    --help)
-      cat <<'EOF'
+  --help)
+    cat <<'EOF'
 Usage: nixpkgs-lock-subscribe [OPTIONS] [PATTERN | URL]
 
 Subscribe nix flake repos to centralized nixpkgs pin via nixpkgs-lock.
@@ -51,17 +51,17 @@ Options:
   --status      Show subscription state per repo
   --help        Show this help message and exit
 EOF
-      exit 0
-      ;;
-    --dry-run)
-      DRY_RUN=1
-      ;;
-    --status)
-      STATUS_MODE=1
-      ;;
-    *)
-      POSITIONAL+=("$arg")
-      ;;
+    exit 0
+    ;;
+  --dry-run)
+    DRY_RUN=1
+    ;;
+  --status)
+    STATUS_MODE=1
+    ;;
+  *)
+    POSITIONAL+=("$arg")
+    ;;
   esac
 done
 
