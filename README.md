@@ -56,7 +56,8 @@ flowchart LR
   CLI -- "single URL" --> Direct["select repo directly"]
   Scan --> Check{"nixpkgs pin?"}
   Direct --> Check
-  Check -- "direct nixpkgs pin" --> Convert["rewrite flake.nix + add update-pins.yml"]
+  Check -- "direct pin on central channel" --> Convert["rewrite flake.nix + add update-pins.yml"]
+  Check -- "direct pin, other channel" --> Unmatched["skipped"]
   Check -- "nixpkgs-lock, cron drifted" --> CronFix["correct cron line"]
   Check -- "already correct" --> Skip["left alone"]
   Convert --> PR["PR on feat/nixpkgs-lock-follows"]
