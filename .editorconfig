@@ -9,4 +9,4 @@ indent_style = space
 indent_size = 2
 
 [*.sh]
-switch_case_indent = true
+switch_case_indent = false
