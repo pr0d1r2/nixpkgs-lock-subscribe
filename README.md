@@ -3,7 +3,7 @@
 [![CI](https://github.com/pr0d1r2/nixpkgs-lock-subscribe/actions/workflows/ci.yml/badge.svg)](https://github.com/pr0d1r2/nixpkgs-lock-subscribe/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![NixOS 26.05](https://img.shields.io/badge/NixOS-26.05-blue.svg?logo=nixos)](https://nixos.org)
 
 <!-- hallucinogen:autonomy-disclaimer start -->
-> Read [LLM-DISCLAIMER](docs/LLM-DISCLAIMER.md) first — this repository is
+> Read [LLM-DISCLAIMER](docs/LLM-DISCLAIMER.md) first. This repository is
 > tended by an autonomous loop, and that file says what the loop may do here,
 > what it may not, and what to check before trusting anything in this tree.
 <!-- hallucinogen:autonomy-disclaimer end -->
